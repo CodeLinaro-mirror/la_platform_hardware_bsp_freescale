@@ -1,2 +1,1 @@
-allow update_engine slotmeta:dir { getattr search relabelfrom rw_dir_perms rmdir };
-allow update_engine slotmeta:file rw_file_perms;
+allow update_engine misc_device:blk_file { open read write };

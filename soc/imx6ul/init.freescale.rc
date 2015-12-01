@@ -17,14 +17,20 @@
 import init.freescale.usb.rc
 
 on init
-   symlink /dev/block/mmcblk1p5 /dev/block/system_a
-   symlink /dev/block/mmcblk1p8 /dev/block/system_b
+   mkdir /dev/block/by-name
+   symlink /dev/block/mmcblk1p1 /dev/block/by-name/boot_a
+   symlink /dev/block/mmcblk1p7 /dev/block/by-name/boot_b
+   symlink /dev/block/mmcblk1p5 /dev/block/by-name/system_a
+   symlink /dev/block/mmcblk1p8 /dev/block/by-name/system_b
+   symlink /dev/block/mmcblk1p9 /dev/block/by-name/misc
 
 on fs
    mount_all /fstab.device
    setprop ro.board.platform imx6ul
 
 on post-fs
-   restorecon /slotmeta
-   restorecon /slotmeta/slotmeta.data
-   restorecon /slotmeta/.slotmeta.data.bak
+   restorecon /dev/block/mmcblk1p9
+   restorecon /dev/block/by-name/boot_a
+   restorecon /dev/block/by-name/boot_b
+   restorecon /dev/block/by-name/system_a
+   restorecon /dev/block/by-name/system_b
