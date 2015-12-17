@@ -1,0 +1,9 @@
+/dev/ttymxc[0-9]*               u:object_r:tty_device:s0
+/system/bin/fsl_sensor_fusion   u:object_r:sensors_exec:s0
+/system/bin/metagen             u:object_r:metagen_exec:s0
+/dev/FreescaleAccelerometer     u:object_r:sensors_device:s0
+/dev/FreescaleMagnetometer      u:object_r:sensors_device:s0
+/dev/FreescaleGyroscope         u:object_r:sensors_device:s0
+/slotmeta                       u:object_r:slotmeta:s0
+/slotmeta/slotmeta.data         u:object_r:slotmeta:s0
+/slotmeta/.slotmeta.data.bak    u:object_r:slotmeta:s0
