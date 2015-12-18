@@ -50,7 +50,7 @@
 #include "config_sii902x.h"
 #include "control.h"
 
-#ifdef BRILLO
+#ifdef __BRILLO__
 #define PCM_HW_PARAM_ACCESS 0
 #define PCM_HW_PARAM_FORMAT 1
 #define PCM_HW_PARAM_SUBFORMAT 2
@@ -2330,7 +2330,7 @@ static uint32_t in_get_input_frames_lost(struct audio_stream_in *stream)
     int times, diff;
     struct imx_stream_in *in = (struct imx_stream_in *)stream;
     if (in->pcm == NULL)  return 0;
-#ifdef BRILLO
+#ifdef __BRILLO__
     times = 0;
 #else
     times = pcm_get_time_of_xrun(in->pcm);
@@ -3256,7 +3256,7 @@ static int adev_get_format_for_device(struct imx_audio_device *adev, uint32_t de
 static int pcm_get_near_param_wrap(unsigned int card, unsigned int device,
                      unsigned int flags, int type, int *data)
 {
-#ifdef BRILLO
+#ifdef __BRILLO__
     return 0;
 #else
     return pcm_get_near_param(card, device, flags, type, data);
@@ -3354,7 +3354,7 @@ static int scan_available_device(struct imx_audio_device *adev, bool rescanusb, 
 
                     format = PCM_FORMAT_S16_LE;
 
-#ifdef BRILLO
+#ifdef __BRILLO__
                     adev->card_list[n]->in_format = format;
 #else
                     if( pcm_check_param_mask(i, 0, PCM_IN, PCM_HW_PARAM_FORMAT, format))
