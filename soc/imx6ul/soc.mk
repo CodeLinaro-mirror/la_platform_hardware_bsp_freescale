@@ -47,7 +47,7 @@ PRODUCT_COPY_FILES += \
 BOARD_SEPOLICY_DIRS += $(LOCAL_PATH)/sepolicy
 
 # Set up the local kernel.
-TARGET_KERNEL_SRC := hardware/bsp/kernel/freescale/kernel_imx
+TARGET_KERNEL_SRC := hardware/bsp/kernel/freescale/picoimx-3.14
 TARGET_KERNEL_DEFCONFIG := imx_v7_android_defconfig
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(ANDROID_BUILD_TOP)/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androideabi-
 
