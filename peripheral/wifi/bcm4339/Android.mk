@@ -12,9 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-ifeq ($(findstring imx, $(soc_name)), imx)
 LOCAL_PATH := $(call my-dir)
 
+ifeq ($(findstring imx, $(soc_name)), imx)
+ifneq ($(TARGET_SIMULATOR),true)
+
+# HAL module implemenation, not prelinked, and stored in
+# hw/<SENSORS_HARDWARE_MODULE_ID>.<ro.product.board>.so
 include $(CLEAR_VARS)
 
 LOCAL_CFLAGS += -Wno-unused-parameter
@@ -29,4 +33,5 @@ LOCAL_MODULE_TAGS := eng
 
 include $(BUILD_SHARED_LIBRARY)
 
+endif # !TARGET_SIMULATOR
 endif
