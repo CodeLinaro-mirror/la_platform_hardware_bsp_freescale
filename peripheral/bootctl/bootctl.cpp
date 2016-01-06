@@ -73,7 +73,6 @@ boot_control_module_t HAL_MODULE_INFO_SYM = {
         setSlotAsUnbootable: bootctl_setSlotAsUnbootable,
         isSlotBootable: bootctl_isSlotBootable,
         getSuffix: bootctl_getSuffix,
-        reserved: {0}
 };
 
 static int crcCheck(TBootCtl *ptBootCtl) {
