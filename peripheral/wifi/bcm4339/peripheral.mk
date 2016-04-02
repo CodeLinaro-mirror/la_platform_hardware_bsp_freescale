@@ -14,15 +14,17 @@
 # limitations under the License.
 #
 
-bcmdhd_firmware_mk := hardware/bsp/freescale/peripheral/wifi/bcm4339/bcmdhd
+bcmdhd_firmware_mk := vendor/bsp/freescale/peripheral/wifi/bcm4339/firmware/
 
 ifeq ($(bcmdhd_firmware_mk), $(wildcard $(bcmdhd_firmware_mk)))
-wlan_firmware_src_folder = hardware/bsp/freescale/peripheral/wifi/bcm4339/bcmdhd/firmware/ZP_BCM4339/
 firmware_dst_folder = system/vendor/firmware/wlan/bcm4339
 
-SRC_FILES := bcmdhd.ZP.SDIO.cal fw_bcmdhd.bin fw_bcmdhd_apsta.bin
+SRC_FILES := fw_bcmdhd.bin fw_bcmdhd_apsta.bin
 COPY_FILES += \
-  $(join $(patsubst %, $(wlan_firmware_src_folder)/%, $(SRC_FILES)), $(patsubst %, :$(firmware_dst_folder)/%, $(SRC_FILES)))
+  $(join $(patsubst %, $(bcmdhd_firmware_mk)/%, $(SRC_FILES)), $(patsubst %, :$(firmware_dst_folder)/%, $(SRC_FILES)))
+PRODUCT_COPY_FILES += $(COPY_FILES)
+PRODUCT_COPY_FILES += hardware/bsp/freescale/peripheral/wifi/bcm4339/bcmdhd.cal:$(firmware_dst_folder)/bcmdhd.cal
+else
+  $(warning "Not found bcm4339 wifi firmware. Please use 'tools/bdk/brunch/brunch bsp download picoimx' command to download.")
 endif
 
-PRODUCT_COPY_FILES += $(COPY_FILES)
