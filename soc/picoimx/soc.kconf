@@ -1,0 +1,4 @@
+# picoimx-specific kernel configs:
+
+# This kernel image uses an split DTB image.
+# CONFIG_BUILD_ARM_APPENDED_DTB_IMAGE is not set
