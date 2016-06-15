@@ -23,9 +23,8 @@
 
 #define SLOT_NUM 2
 
-#define BOOTCTRL_IDX                0 //start from bootloader_message.slot_suffix[BOOTCTRL_IDX]
 #define MISC_PARTITION              "/dev/block/by-name/misc"
-#define BOOTCTRL_OFFSET             (uint32_t)(&(((struct bootloader_message *)0)->slot_suffix[BOOTCTRL_IDX]))
+#define BOOTCTRL_OFFSET             offsetof(struct bootloader_message_ab, slot_suffix)
 #define CRC_DATA_OFFSET             (uint32_t)(&(((TBootCtl *)0)->m_aSlotMeta[0]))
 
 typedef struct tagSlotMeta {
